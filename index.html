@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tagueulino Safaitchierto — La série</title>
-<meta name="description" content="Tagueulino Safaitchierto, la moka la plus énervée d'Italie. Saison 1 : 7 épisodes.">
+<meta name="description" content="Tagueulino Safaitchierto, la moka la plus énervée d'Italie. Saison 1 : 8 épisodes.">
 <meta property="og:title" content="Tagueulino Safaitchierto — La série">
-<meta property="og:description" content="La moka la plus énervée d'Italie. Saison 1 : 7 épisodes.">
+<meta property="og:description" content="La moka la plus énervée d'Italie. Saison 1 : 8 épisodes.">
 <meta property="og:image" content="img/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 <style>
@@ -64,10 +64,13 @@
   .card .t { font-weight: 700; font-size: 15px; line-height: 1.25; }
   .card .d { font-size: 12px; color: var(--muted); }
 
-  .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-  .who { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-  .who b { font-size: 18px; display: block; margin-bottom: 4px; }
-  .who.t b { color: var(--yellow); } .who.r b { color: #ff6b5e; }
+  .cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+  .who { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; gap: 16px; align-items: flex-start; }
+  .who img { width: 100px; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 10px; flex: none; border: 2px solid #000; }
+  .who b { font-size: 18px; display: block; line-height: 1.2; }
+  .who .role { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 2px 0 6px; }
+  .who.t b { color: var(--yellow); } .who.r b { color: #ff6b5e; } .who.p b { color: #ff8fc0; }
+  .who.g b { color: #5fdc7f; } .who.n b { color: #d8c7b4; }
   .who p { margin: 0; color: var(--muted); }
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
@@ -88,7 +91,7 @@
 
   <header class="hero">
     <div>
-      <div class="kicker">Saison 1 · 7 épisodes</div>
+      <div class="kicker">Saison 1 · 8 épisodes</div>
       <h1>Tagueulino <span>Safaitchierto</span></h1>
       <p class="pitch">La moka la plus énervée d'Italie. Moustache, baskets rouges et une seule réplique pour toutes les situations : « Ta gueule, ça fait chier ! »</p>
       <ul class="tags">
@@ -121,10 +124,14 @@
   </section>
 
   <section aria-labelledby="cast-title">
-    <h2 id="cast-title" style="margin-bottom:20px">Les personnages</h2>
+    <h2 id="cast-title">Les personnages</h2>
+    <p class="sub">Les habitants du palazzo.</p>
     <div class="cast">
-      <div class="who t"><b>Tagueulino Safaitchierto</b><p>Cafetière italienne au caractère de cochon. Fume littéralement de rage. Aime : le café, le calme. N'obtient jamais ni l'un ni l'autre.</p></div>
-      <div class="who r"><b>Tostino Bruciatutto</b><p>Grille-pain rouge au sourire de crapule. Voleur de cornetto, surfeur, directeur de Caffè Corp et pire Père Noël secret de l'histoire.</p></div>
+      <div class="who t"><img src="img/perso-tagueulino.jpg" alt="Tagueulino Safaitchierto, la moka" loading="lazy"><div><b>Tagueulino Safaitchierto</b><span class="role">La moka</span><p>Cafetière italienne au caractère de cochon. Fume littéralement de rage. Aime : le café, le calme. N'obtient jamais ni l'un ni l'autre.</p></div></div>
+      <div class="who r"><img src="img/perso-tostino.jpg" alt="Tostino Bruciatutto, le grille-pain" loading="lazy"><div><b>Tostino Bruciatutto</b><span class="role">Le grille-pain</span><p>Rival de toujours, sourire de crapule. Voleur de cornetto, surfeur, directeur de Caffè Corp et pire Père Noël secret de l'histoire.</p></div></div>
+      <div class="who p"><img src="img/perso-bollitina.jpg" alt="Bollitina Fischietta, la bouilloire" loading="lazy"><div><b>Bollitina Fischietta</b><span class="role">La bouilloire</span><p>La nouvelle voisine, la bouilloire la plus douce du quartier. Elle siffle quand elle est contente. Tagueulino en est fou amoureux.</p></div></div>
+      <div class="who g"><img src="img/perso-frullino.jpg" alt="Frullino Turbo, le mixeur" loading="lazy"><div><b>Frullino Turbo</b><span class="role">Le mixeur</span><p>Hyperactif, yeux en spirale, toujours allumé. Ne s'éteint jamais et éclabousse tout le monde de smoothie.</p></div></div>
+      <div class="who n"><img src="img/perso-nonna.jpg" alt="Nonna Grattugia, la râpe à fromage" loading="lazy"><div><b>Nonna Grattugia</b><span class="role">La râpe à fromage</span><p>Mamie du troisième. Sage, sévère, lunettes rondes et canne toujours prête. Ne supporte pas les gros mots.</p></div></div>
     </div>
   </section>
 
@@ -148,7 +155,9 @@
     { n: 6, title: "Natale", dur: "0:30",
       desc: "Noël au bureau. Le Père Noël secret offre à Tagueulino… une machine à capsules." },
     { n: 7, title: "Capodanno", dur: "0:30",
-      desc: "Nouvel An. Bonne résolution : plus jamais de colère. Puis Tostino allume sa fusée…" }
+      desc: "Nouvel An. Bonne résolution : plus jamais de colère. Puis Tostino allume sa fusée…" },
+    { n: 8, title: "Nuovi vicini", dur: "0:41",
+      desc: "Trois nouveaux voisins emménagent. Tagueulino tombe amoureux de Bollitina… jusqu'à ce que Frullino s'allume." }
   ];
 
   const video = document.getElementById("video");
