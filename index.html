@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagueulino Safaitchierto — La série</title>
+<meta name="description" content="Tagueulino Safaitchierto, la moka la plus énervée d'Italie. Saison 1 : 6 épisodes.">
+<meta property="og:title" content="Tagueulino Safaitchierto — La série">
+<meta property="og:description" content="La moka la plus énervée d'Italie. Saison 1 : 6 épisodes.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<style>
+  :root {
+    --bg: #17120f; --panel: #241c17; --line: #3a2e26;
+    --text: #f6efe6; --muted: #b9ab9b;
+    --yellow: #ffd21f; --red: #ce2b37; --green: #009246;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  .flag { height: 8px; background: linear-gradient(90deg, var(--green) 0 33.3%, #fff 33.3% 66.6%, var(--red) 66.6%); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 48px 0 40px; }
+  .kicker { color: var(--yellow); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+  h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1; margin: 10px 0 16px; font-weight: 900;
+       text-transform: uppercase; letter-spacing: -.01em; }
+  h1 span { color: var(--yellow); display: block; }
+  .pitch { color: var(--muted); font-size: 18px; max-width: 46ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 26px; padding: 0; list-style: none; }
+  .tags li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--yellow); color: #1b1410; border: 0;
+         font: inherit; font-weight: 800; font-size: 16px; padding: 14px 24px; border-radius: 12px; cursor: pointer; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible, .card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .poster { justify-self: center; width: min(320px, 100%); aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden;
+            border: 4px solid #000; box-shadow: 10px 10px 0 var(--red); transform: rotate(2deg); }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  section { padding: 30px 0 50px; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  .player { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  .player video { width: 100%; aspect-ratio: 9 / 16; background: #000; border-radius: 16px; display: block; }
+  .now .num { color: var(--yellow); font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .now h3 { font-size: 30px; margin: 4px 0 10px; line-height: 1.15; }
+  .now p { color: var(--muted); font-size: 17px; margin: 0 0 20px; }
+  .nav { display: flex; gap: 10px; flex-wrap: wrap; }
+  .nav button { background: var(--panel); color: var(--text); border: 1px solid var(--line); font: inherit; font-weight: 600;
+                padding: 10px 16px; border-radius: 10px; cursor: pointer; }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .nav button:not(:disabled):hover { border-color: var(--yellow); }
+  .auto { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; margin-top: 34px; }
+  .card { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer;
+          text-align: left; color: inherit; font: inherit; padding: 0; transition: transform .15s, border-color .15s; }
+  .card:hover { transform: translateY(-3px); border-color: var(--yellow); }
+  .card[aria-current="true"] { border-color: var(--yellow); box-shadow: 0 0 0 3px rgba(255,210,31,.25); }
+  .card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; display: block; }
+  .card .meta { padding: 10px 12px 12px; }
+  .card .ep { font-size: 12px; color: var(--yellow); font-weight: 800; letter-spacing: .06em; }
+  .card .t { font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .card .d { font-size: 12px; color: var(--muted); }
+
+  .cast { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .who { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .who b { font-size: 18px; display: block; margin-bottom: 4px; }
+  .who.t b { color: var(--yellow); } .who.r b { color: #ff6b5e; }
+  .who p { margin: 0; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--text); }
+
+  @media (max-width: 760px) {
+    header.hero { grid-template-columns: 1fr; padding-top: 30px; }
+    .poster { order: -1; width: 220px; }
+    .player { grid-template-columns: 1fr; }
+    .player video { max-width: 380px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .poster { transition: none; transform: none; } }
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <div class="kicker">Saison 1 · 6 épisodes</div>
+      <h1>Tagueulino <span>Safaitchierto</span></h1>
+      <p class="pitch">La moka la plus énervée d'Italie. Moustache, baskets rouges et une seule réplique pour toutes les situations : « Ta gueule, ça fait chier ! »</p>
+      <ul class="tags">
+        <li>Comédie</li><li>Format vertical</li><li>~25 s par épisode</li><li>Italien + français</li>
+      </ul>
+      <button class="btn" id="playAll" type="button">▶ Regarder depuis le début</button>
+    </div>
+    <div class="poster"><img src="img/hero.jpg" alt="Tagueulino, une cafetière italienne à moustache et baskets rouges, l'air furieux"></div>
+  </header>
+
+  <section id="episodes" aria-labelledby="ep-title">
+    <h2 id="ep-title">Les épisodes</h2>
+    <p class="sub">Clique sur un épisode pour le lancer.</p>
+
+    <div class="player">
+      <video id="video" controls playsinline preload="metadata" poster="img/episode-1.jpg"></video>
+      <div class="now" aria-live="polite">
+        <div class="num" id="nowNum"></div>
+        <h3 id="nowTitle"></h3>
+        <p id="nowDesc"></p>
+        <div class="nav">
+          <button type="button" id="prev">← Précédent</button>
+          <button type="button" id="next">Suivant →</button>
+        </div>
+        <label class="auto"><input type="checkbox" id="autoNext" checked> Enchaîner automatiquement</label>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section aria-labelledby="cast-title">
+    <h2 id="cast-title" style="margin-bottom:20px">Les personnages</h2>
+    <div class="cast">
+      <div class="who t"><b>Tagueulino Safaitchierto</b><p>Cafetière italienne au caractère de cochon. Fume littéralement de rage. Aime : le café, le calme. N'obtient jamais ni l'un ni l'autre.</p></div>
+      <div class="who r"><b>Tostino Bruciatutto</b><p>Grille-pain rouge au sourire de crapule. Voleur de cornetto, surfeur, directeur de Caffè Corp et pire Père Noël secret de l'histoire.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Série animée par <a href="https://github.com/vbenji23">vbenji23</a>. Personnages, animation, voix de synthèse et musique générés par code.
+  </footer>
+</div>
+
+<script>
+  const EPISODES = [
+    { n: 1, title: "La naissance d'une légende", dur: "0:19",
+      desc: "Présentation de Tagueulino : une moka furieuse, une rue italienne, et une réplique culte." },
+    { n: 2, title: "Lunedì mattina", dur: "0:23",
+      desc: "Le réveil sonne, Tagueulino se lève… et le pot de café est vide." },
+    { n: 3, title: "Il Rivale", dur: "0:25",
+      desc: "Au bar, le grille-pain Tostino Bruciatutto vole le dernier cornetto. Duel !" },
+    { n: 4, title: "In vacanza", dur: "0:28",
+      desc: "Vacances à la mer. Tostino revient en surf pour se venger… mais un grille-pain dans l'eau, c'est une mauvaise idée." },
+    { n: 5, title: "Il colloquio", dur: "0:30",
+      desc: "Entretien d'embauche chez Caffè Corp. Le directeur ? Tostino. Le poste ? Responsable des réclamations." },
+    { n: 6, title: "Natale", dur: "0:30",
+      desc: "Noël au bureau. Le Père Noël secret offre à Tagueulino… une machine à capsules." }
+  ];
+
+  const video = document.getElementById("video");
+  const grid = document.getElementById("grid");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const autoNext = document.getElementById("autoNext");
+  let current = 0;
+
+  EPISODES.forEach((ep, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.innerHTML = `<img src="img/episode-${ep.n}.jpg" alt="" loading="lazy">
+      <div class="meta"><div class="ep">ÉPISODE ${ep.n}</div><div class="t"></div><div class="d">${ep.dur}</div></div>`;
+    b.querySelector(".t").textContent = ep.title;
+    b.setAttribute("aria-label", `Épisode ${ep.n} : ${ep.title}`);
+    b.addEventListener("click", () => { load(i, true); document.getElementById("episodes").scrollIntoView({ behavior: "smooth" }); });
+    grid.appendChild(b);
+  });
+
+  function load(i, play) {
+    current = i;
+    const ep = EPISODES[i];
+    video.src = `videos/episode-${ep.n}.mp4`;
+    video.poster = `img/episode-${ep.n}.jpg`;
+    document.getElementById("nowNum").textContent = `Épisode ${ep.n} / ${EPISODES.length} · ${ep.dur}`;
+    document.getElementById("nowTitle").textContent = ep.title;
+    document.getElementById("nowDesc").textContent = ep.desc;
+    prev.disabled = i === 0;
+    next.disabled = i === EPISODES.length - 1;
+    [...grid.children].forEach((c, k) => c.setAttribute("aria-current", k === i ? "true" : "false"));
+    if (location.hash !== `#ep${ep.n}`) history.replaceState(null, "", `#ep${ep.n}`);
+    if (play) video.play().catch(() => {});
+  }
+
+  prev.addEventListener("click", () => current > 0 && load(current - 1, true));
+  next.addEventListener("click", () => current < EPISODES.length - 1 && load(current + 1, true));
+  video.addEventListener("ended", () => { if (autoNext.checked && current < EPISODES.length - 1) load(current + 1, true); });
+  document.getElementById("playAll").addEventListener("click", () => {
+    load(0, true);
+    document.getElementById("episodes").scrollIntoView({ behavior: "smooth" });
+  });
+
+  const m = location.hash.match(/^#ep(\d+)$/);
+  const start = m ? Math.min(Math.max(parseInt(m[1], 10) - 1, 0), EPISODES.length - 1) : 0;
+  load(start, false);
+</script>
+</body>
+</html>
