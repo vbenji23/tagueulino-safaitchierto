@@ -2,7 +2,7 @@
 
 La moka la plus énervée d'Italie. Série animée au format vertical, saison 1 : 6 épisodes.
 
-**Regarder :** https://vbenji23.github.io/tagueulino-safaitchierto/
+**Regarder :** site est en ligne à https://vbenji23.github.io/tagueulino-safaitchierto/
 
 | # | Titre | Durée |
 |---|-------|-------|
